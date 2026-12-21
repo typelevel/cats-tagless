@@ -13,13 +13,14 @@ val Scala3 = "3.3.9"
 val gitRepo = "git@github.com:typelevel/cats-tagless.git"
 val homePage = "https://typelevel.org/cats-tagless"
 
-// GitHub actions configuration
+// GitHub Actions configuration
 ThisBuild / organizationName := "cats-tagless maintainers"
 // Note: we use early SemVer so the base version should be bumped only on binary-breaking changes.
 // Additions to the API are allowed in a patch version while the major version remains zero.
 ThisBuild / tlBaseVersion := "0.16"
 ThisBuild / crossScalaVersions := Seq(Scala212, Scala213, Scala3)
 ThisBuild / tlCiReleaseBranches := Seq("master")
+ThisBuild / githubWorkflowOSes := Seq("ubuntu-24.04")
 ThisBuild / mergifyStewardConfig := Some(MergifyStewardConfig(author = "typelevel-steward[bot]", mergeMinors = true))
 ThisBuild / githubWorkflowAddedJobs += WorkflowJob(
   "microsite",
@@ -169,7 +170,7 @@ lazy val examples = project
     libraryDependencies += "org.typelevel" %%% "cats-free" % catsVersion
   )
 
-/** Docs - Generates and publishes the scaladoc API documents and the project website. */
+/** Docs - Generates and publishes the Scaladoc API documents and the project website. */
 lazy val docs = project
   .dependsOn(macrosJVM)
   .enablePlugins(MicrositesPlugin, SiteScaladocPlugin, NoPublishPlugin)
@@ -290,12 +291,12 @@ ThisBuild / developers := List(
     "Kailuo Wang",
     "@kailuowang",
     "kailuo.wang@gmail.com",
-    url("http://kailuowang.com")
+    url("https://kailuowang.com")
   ),
   Developer(
     "Luka Jacobowitz",
     "@LukaJCB",
     "luka.jacobowitz@fh-duesseldorf.de",
-    url("http://stackoverflow.com/users/3795501/luka-jacobowitz")
+    url("https://stackoverflow.com/users/3795501/luka-jacobowitz")
   )
 )
